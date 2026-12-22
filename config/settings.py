@@ -140,3 +140,24 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+# Railway S3 Bucket
+USE_S3_MEDIA = os.environ.get("USE_S3_MEDIA") == "1"
+
+S3_MEDIA_OPTIONS = {
+    "access_key": os.environ.get("AWS_ACCESS_KEY_ID"),
+    "secret_key": os.environ.get("AWS_SECRET_ACCESS_KEY"),
+    "bucket_name": os.environ.get("AWS_S3_BUCKET_NAME"),
+    "endpoint_url": os.environ.get("AWS_ENDPOINT_URL"),
+    "region_name": os.environ.get("AWS_DEFAULT_REGION"),
+    "addressing_style": os.environ.get("AWS_S3_URL_STYLE", "virtual"),
+    "signature_version": "s3v4",
+    "default_acl": None,
+    "querystring_auth": True,
+    "file_overwrite": False,
+}
+
+if USE_S3_MEDIA:
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": S3_MEDIA_OPTIONS,
+    }
