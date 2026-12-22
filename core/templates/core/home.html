@@ -48,7 +48,7 @@
             <article class="movie-card">
                 <a class="movie-card-image" href="{% url 'movie_detail' movie.id %}">
                     {% if movie.featured_image %}
-                        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster">
+                        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }} poster" loading="lazy" decoding="async">
                     {% endif %}
                 </a>
                 <div class="movie-card-content">
@@ -83,7 +83,7 @@
             <article class="actor-card">
                 <a class="actor-card-link" href="{% url 'actor_detail' actor.id %}">
                     {% if actor.avatar %}
-                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy" decoding="async">
                     {% endif %}
                     <h3>{{ actor.name }}</h3>
                 </a>

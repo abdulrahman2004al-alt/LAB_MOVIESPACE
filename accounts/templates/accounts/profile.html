@@ -27,16 +27,16 @@
         {% csrf_token %}
         <p>
             <label for="username">Username</label>
-            <input id="username" type="text" name="username" maxlength="150" required value="{{ profile_username }}">
+            <input id="username" type="text" name="username" maxlength="150" autocomplete="username" autocapitalize="none" spellcheck="false" required value="{{ profile_username }}">
         </p>
         <div class="profile-form-grid">
             <p>
                 <label for="first_name">First name</label>
-                <input id="first_name" type="text" name="first_name" value="{{ request.user.first_name }}">
+                <input id="first_name" type="text" name="first_name" autocomplete="given-name" value="{{ request.user.first_name }}">
             </p>
             <p>
                 <label for="last_name">Last name</label>
-                <input id="last_name" type="text" name="last_name" value="{{ request.user.last_name }}">
+                <input id="last_name" type="text" name="last_name" autocomplete="family-name" value="{{ request.user.last_name }}">
             </p>
         </div>
         <p>

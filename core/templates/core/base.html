@@ -15,7 +15,7 @@
             document.documentElement.dataset.theme = "light";
         }
     </script>
-    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=10">
 </head>
 <body>
     <header class="site-header">
@@ -43,7 +43,7 @@
     <a href="{% url 'accounts:signup' %}">Sign up</a>
 {% endif %}
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-                    <span aria-hidden="true">☾</span>
+                    <span aria-hidden="true">&#9789;</span>
                 </button>
             </nav>
         </div>
@@ -86,7 +86,7 @@
         </div>
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
-                <p>© 2026 MovieSpace</p>
+                <p>&copy; 2026 MovieSpace</p>
                 <p>Made for movie lovers</p>
             </div>
         </div>
@@ -107,7 +107,7 @@
             const darkMode = theme === "dark";
             themeToggle.setAttribute("aria-label", darkMode ? "Switch to light mode" : "Switch to dark mode");
             themeToggle.setAttribute("aria-pressed", darkMode);
-            themeToggle.firstElementChild.textContent = darkMode ? "☀" : "☾";
+            themeToggle.firstElementChild.textContent = darkMode ? "\u2600" : "\u263D";
         }
 
         updateThemeButton(document.documentElement.dataset.theme || "light");

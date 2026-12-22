@@ -64,8 +64,10 @@
             {% for gallery_image in gallery_images %}
                 <article>
                     <img
-                        src="{{ gallery_image.image.url }}"
-                        alt="{{ movie.title }} additional image"
+                    src="{{ gallery_image.image.url }}"
+                    alt="{{ movie.title }} additional image"
+                    loading="lazy"
+                    decoding="async"
                     >
 
                     <form method="post">

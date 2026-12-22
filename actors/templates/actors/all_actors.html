@@ -35,7 +35,7 @@
             <article class="actor-card">
                 <a class="actor-card-link" href="{% url 'actor_detail' actor.id %}">
                     {% if actor.avatar %}
-                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy" decoding="async">
                     {% endif %}
                     <h2>{{ actor.name }}</h2>
                 </a>

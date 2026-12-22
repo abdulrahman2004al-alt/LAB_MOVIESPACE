@@ -45,7 +45,7 @@
         </div>
         <div class="movie-gallery-grid">
             {% for gallery_image in movie.gallery.all %}
-                <img src="{{ gallery_image.image.url }}" alt="{{ movie.title }} gallery image">
+                <img src="{{ gallery_image.image.url }}" alt="{{ movie.title }} gallery image" loading="lazy" decoding="async">
             {% empty %}
                 <p class="empty-state">No additional images have been added yet.</p>
             {% endfor %}
@@ -63,7 +63,7 @@
             {% for actor in movie.cast.all %}
                 <a class="cast-card" href="{% url 'actor_detail' actor.id %}">
                     {% if actor.avatar %}
-                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                        <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}" loading="lazy" decoding="async">
                     {% endif %}
                     <span>{{ actor.name }}</span>
                 </a>
@@ -88,7 +88,7 @@
                             <div class="review-author">
                                 <span class="review-author-avatar">
                                     {% if review.user.profile.avatar %}
-                                        <img src="{{ review.user.profile.avatar.url }}" alt="{{ review.user.username }} profile image">
+                                        <img src="{{ review.user.profile.avatar.url }}" alt="{{ review.user.username }} profile image" loading="lazy" decoding="async">
                                     {% else %}
                                         <span aria-hidden="true">{{ review.user.username|first|upper }}</span>
                                     {% endif %}
