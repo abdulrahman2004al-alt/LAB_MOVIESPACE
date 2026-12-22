@@ -221,3 +221,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 movies/fixtures/sample_data.json
+
+staticfiles/
